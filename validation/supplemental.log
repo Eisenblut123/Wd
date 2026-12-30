@@ -1,0 +1,36 @@
+$ python verify_mechanism.py
+All seeds:
+rounds = 160 accepted = 56 rejected = 104
+exactly unchanged after rejection = 104
+accepted with changed weights = 56
+accepted with changed controller = 42
+accepted with changed eta = 30
+candidate decisions = {'lower_rank': 48, 'selected': 56, 'gain': 524, 'fpr': 12}
+
+Actual weight changes (seed 110):
+round=1 choice=1 ||delta_theta||=0.15898234 ||delta_q||=0.23767777 delta_eta=0.32500000 gate J=0.83056
+round=2 choice=2 ||delta_theta||=0.20270549 ||delta_q||=0.15310872 delta_eta=0.34125000 gate J=0.84444
+round=3 choice=1 ||delta_theta||=0.08433636 ||delta_q||=0.26335736 delta_eta=0.31687500 gate J=0.84861
+round=4 choice=keep ||delta_theta||=0.00000000 ||delta_q||=0.00000000 delta_eta=0.00000000 gate J=0.84861
+round=5 choice=keep ||delta_theta||=0.00000000 ||delta_q||=0.00000000 delta_eta=0.00000000 gate J=0.84861
+round=6 choice=keep ||delta_theta||=0.00000000 ||delta_q||=0.00000000 delta_eta=0.00000000 gate J=0.84861
+round=7 choice=keep ||delta_theta||=0.00000000 ||delta_q||=0.00000000 delta_eta=0.00000000 gate J=0.84861
+round=8 choice=keep ||delta_theta||=0.00000000 ||delta_q||=0.00000000 delta_eta=0.00000000 gate J=0.84861
+
+Round 2 counterfactuals (same parent, RNG, slot 2, and 12 steps):
+actual       eta=0.63375 q=[0.54975, 0.41785, 0.0055, 0.02689] ||theta_trial-theta_actual||=0.00000000 gate J=0.84444
+reset_h      eta=0.42250 q=[0.77978, 0.16257, 0.01765, 0.04] ||theta_trial-theta_actual||=0.18579427 gate J=0.83056
+reset_eta    eta=0.42250 q=[0.58425, 0.37668, 0.00752, 0.03155] ||theta_trial-theta_actual||=0.04078676 gate J=0.85139
+scramble_e   eta=0.63375 q=[0.584, 0.36432, 0.02744, 0.02423] ||theta_trial-theta_actual||=0.05022899 gate J=0.84583
+PASS: exact rollback and feedback/controller intervention checks.
+$ python run.py --seeds 201 202 203 204 205 --out extra
+201  full J: 0.8005 -> 0.7927
+202  full J: 0.8141 -> 0.8109
+203  full J: 0.8182 -> 0.8245
+204  full J: 0.8031 -> 0.8099
+205  full J: 0.7937 -> 0.7990
+test start=0.80594 full=0.80740 reset=0.81104 fixed_step=0.80937 scramble=0.81135 empirical=0.80990 balanced=0.81042
+shift start=0.25229 full=0.10219 reset=0.12667 fixed_step=0.09187 scramble=0.14073 empirical=0.20469 balanced=0.07219
+transfer initial=0.81076 learned=0.80795 eta_reset=0.80792 balanced=0.81194
+$ python verify.py extra --replay
+PASS: 5 seeds, 960 candidate records, 13 full accepts, 45 snapshots. replay=True, compared=False

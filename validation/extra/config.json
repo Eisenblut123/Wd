@@ -1,0 +1,50 @@
+{
+  "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "rounds": 8,
+  "warm": 100,
+  "steps": 12,
+  "branches": 4,
+  "batch": 128,
+  "lr": 0.09,
+  "cap": 0.06,
+  "eps": 0.002,
+  "pi": [
+    0.8,
+    0.12,
+    0.03,
+    0.05
+  ],
+  "sizes": {
+    "train": 2400,
+    "diag": 1200,
+    "gate": 1800,
+    "test": 4800,
+    "shift": 4800
+  },
+  "features": [
+    "r_abs_mean",
+    "r_abs_max",
+    "r_std",
+    "r_abs_bias",
+    "r_slope_abs",
+    "r_step_max",
+    "level_step_max",
+    "level_step_min",
+    "level_step_mean",
+    "near_constant",
+    "level_std",
+    "sum_step_max"
+  ],
+  "transfer_repeats": 3,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "platform": "Linux",
+  "machine": "x86_64",
+  "elapsed_seconds": 6.31
+}

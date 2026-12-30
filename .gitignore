@@ -1,0 +1,15 @@
+__pycache__/
+.venv/
+runs/
+quick/
+figures/
+rerun*/
+*.pyc
+
+/mechanism/
+/diagnostics/
+/extra/
+/rerun-checks/
+/extra-checks/
+/fresh/
+/extra-copy/

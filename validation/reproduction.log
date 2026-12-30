@@ -1,0 +1,98 @@
+2026-12-30T19:20:38+08:00
+Python 3.12.16
+NumPy 2.3.5
+$ python -m unittest -v
+test_causal_feedback (test_loop.Behavior.test_causal_feedback) ... ok
+test_data (test_loop.Behavior.test_data) ... ok
+test_factorial_control (test_loop.Behavior.test_factorial_control) ... ok
+test_gradient (test_loop.Behavior.test_gradient) ... ok
+test_parent_step_matters (test_loop.Behavior.test_parent_step_matters) ... ok
+test_production_and_rollback (test_loop.Behavior.test_production_and_rollback) ... ok
+test_reject_unsafe_or_tiny (test_loop.Behavior.test_reject_unsafe_or_tiny) ... ok
+test_reset_ablation (test_loop.Behavior.test_reset_ablation) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.612s
+
+OK
+$ python run.py --out runs
+110  full J: 0.8318 -> 0.8422
+111  full J: 0.8167 -> 0.8187
+112  full J: 0.8276 -> 0.8344
+113  full J: 0.8328 -> 0.8297
+114  full J: 0.8208 -> 0.8177
+115  full J: 0.8016 -> 0.8089
+116  full J: 0.8234 -> 0.8286
+117  full J: 0.7979 -> 0.8089
+118  full J: 0.8016 -> 0.8255
+119  full J: 0.7807 -> 0.8115
+120  full J: 0.8182 -> 0.8234
+121  full J: 0.7927 -> 0.7984
+122  full J: 0.8260 -> 0.8240
+123  full J: 0.7922 -> 0.8021
+124  full J: 0.8094 -> 0.8313
+125  full J: 0.7969 -> 0.8219
+126  full J: 0.7943 -> 0.8073
+127  full J: 0.8260 -> 0.8349
+128  full J: 0.8109 -> 0.8234
+129  full J: 0.7891 -> 0.8036
+test start=0.80953 full=0.81982 reset=0.82052 fixed_step=0.81930 scramble=0.81724 empirical=0.81638 balanced=0.81727
+shift start=0.27279 full=0.07964 reset=0.12659 fixed_step=0.07224 scramble=0.14154 empirical=0.23526 balanced=0.08172
+transfer initial=0.81424 learned=0.81348 eta_reset=0.81355 balanced=0.81804
+$ python verify.py runs --against reference --replay
+PASS: 20 seeds, 3840 candidate records, 56 full accepts, 180 snapshots. replay=True, compared=True
+$ python demo.py runs 110 1
+round choice    eta    q(normal, spike, drift, stuck)         gate J   test J*
+   0    warm  0.6500   0.8000  0.1200  0.0300  0.0500    0.80694  0.83177
+   1       1  0.9750   0.6448  0.2991  0.0137  0.0424    0.83056  0.84271
+   2       2  0.6338   0.5498  0.4179  0.0055  0.0269    0.84444  0.84427
+   3       1  0.9506   0.7456  0.2426  0.0015  0.0103    0.84861  0.84219
+   4    keep  0.9506   0.7456  0.2426  0.0015  0.0103    0.84861  0.84219
+   5    keep  0.9506   0.7456  0.2426  0.0015  0.0103    0.84861  0.84219
+   6    keep  0.9506   0.7456  0.2426  0.0015  0.0103    0.84861  0.84219
+   7    keep  0.9506   0.7456  0.2426  0.0015  0.0103    0.84861  0.84219
+   8    keep  0.9506   0.7456  0.2426  0.0015  0.0103    0.84861  0.84219
+
+Round 1   error signal:  0.1042  0.2875  0.0125  0.1125
+slot 0   q:  0.8000  0.1200  0.0300  0.0500  J=0.81944 FPR=0.00556  lower_rank
+slot 1   q:  0.6448  0.2991  0.0137  0.0424  J=0.83056 FPR=0.00833  selected
+slot 2   q:  0.7474  0.1829  0.0219  0.0478  J=0.82500 FPR=0.00556  lower_rank
+slot 3   q:  0.7020  0.2358  0.0293  0.0328  J=0.82778 FPR=0.00556  lower_rank
+* Test data are scored only after freezing the entire trajectory.
+$ python demo.py runs 110 4
+round choice    eta    q(normal, spike, drift, stuck)         gate J   test J*
+   0    warm  0.6500   0.8000  0.1200  0.0300  0.0500    0.80694  0.83177
+   1       1  0.9750   0.6448  0.2991  0.0137  0.0424    0.83056  0.84271
+   2       2  0.6338   0.5498  0.4179  0.0055  0.0269    0.84444  0.84427
+   3       1  0.9506   0.7456  0.2426  0.0015  0.0103    0.84861  0.84219
+   4    keep  0.9506   0.7456  0.2426  0.0015  0.0103    0.84861  0.84219
+   5    keep  0.9506   0.7456  0.2426  0.0015  0.0103    0.84861  0.84219
+   6    keep  0.9506   0.7456  0.2426  0.0015  0.0103    0.84861  0.84219
+   7    keep  0.9506   0.7456  0.2426  0.0015  0.0103    0.84861  0.84219
+   8    keep  0.9506   0.7456  0.2426  0.0015  0.0103    0.84861  0.84219
+
+Round 4   error signal:  0.2951  0.2000  0.0125  0.1000
+slot 0   q:  0.7456  0.2426  0.0015  0.0103  J=0.84306 FPR=0.01042  gain
+slot 1   q:  0.8669  0.1300  0.0006  0.0025  J=0.83611 FPR=0.00694  gain
+slot 2   q:  0.8177  0.1765  0.0009  0.0049  J=0.84028 FPR=0.00903  gain
+slot 3   q:  0.7591  0.2369  0.0011  0.0029  J=0.84861 FPR=0.00903  gain
+* Test data are scored only after freezing the entire trajectory.
+$ python analyze.py runs diagnostics
+test start J=0.80953 R=0.82594 FPR=0.00820 F1=0.88864 auc=0.96767 cut=0.50000
+test full J=0.81982 R=0.85552 FPR=0.01785 F1=0.88802 auc=0.96800 cut=0.50000
+test matched J=0.81810 R=0.85135 FPR=0.01663 F1=0.88787 auc=0.96767 cut=0.39419
+clean start J=0.80596 R=0.82234 FPR=0.00819 F1=0.88646 auc=0.96658 cut=0.50000
+clean full J=0.81576 R=0.85130 FPR=0.01777 F1=0.88569 auc=0.96729 cut=0.50000
+weak start J=0.72784 R=0.74422 FPR=0.00819 F1=0.83748 auc=0.94751 cut=0.50000
+weak full J=0.74513 R=0.78068 FPR=0.01777 F1=0.84306 auc=0.94812 cut=0.50000
+noisy start J=0.31159 R=0.91130 FPR=0.29986 F1=0.58780 auc=0.92697 cut=0.50000
+noisy full J=0.11031 R=0.93635 FPR=0.41302 F1=0.52388 auc=0.92295 cut=0.50000
+both start J=0.27279 R=0.87250 FPR=0.29986 F1=0.56979 auc=0.89716 cut=0.50000
+both full J=0.07964 R=0.90568 FPR=0.41302 F1=0.51097 auc=0.89185 cut=0.50000
+delta J diff=0.00172 lo=-0.00099 hi=0.00466 wins=11.00000 ties=1.00000 losses=8.00000
+delta R diff=0.00417 lo=0.00099 hi=0.00729 wins=14.00000 ties=0.00000 losses=6.00000
+delta FPR diff=0.00122 lo=0.00027 hi=0.00217 wins=13.00000 ties=0.00000 losses=7.00000
+delta auc diff=0.00033 lo=-0.00013 hi=0.00085 wins=11.00000 ties=0.00000 losses=9.00000
+Comparing diagnostic output:
+Files checks/diagnostics.csv and diagnostics/diagnostics.csv are identical
+2026-12-30T19:21:15+08:00
